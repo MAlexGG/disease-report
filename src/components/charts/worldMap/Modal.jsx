@@ -3,7 +3,7 @@ import styles from './Modal.module.css'
 
 function Modal({ open, setOpen, selectedCountry}) {
   return (
-      <div onClick={() => setOpen(false)} className={styles.ctModal}>
+      <div data-testid="modal-background" onClick={() => setOpen(false)} className={styles.ctModal}>
           <div onClick={(e) => e.stopPropagation()} className={styles.ctInfo}>
             <div className={styles.ctHead}>
               <img src={selectedCountry.flag} alt={`${selectedCountry.country} flag`} />
