@@ -6,9 +6,20 @@ function GlobalDataCard({ data }) {
 
     const { isMobile } = useResponsive();
 
+    const icons = import.meta.glob(
+    '/src/assets/icons/*.png',
+    {
+      eager: true,
+      query: '?url',
+      import: 'default',
+    }
+  )
+
+  const iconPath = icons[`/src/assets/icons/${data.icon}.png`]
+
   return (
     <div className={styles.ctCard}>
-        <img src={`src/assets/icons/${data.icon}.png`} alt={`${data.icon} icon`} />
+        <img src={iconPath} alt={`${data.icon} icon`} />
         <h6>{data.name}</h6>
         {
             isMobile ?
