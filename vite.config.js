@@ -9,5 +9,6 @@ export default defineConfig({
     globals: true,
     setupFiles: './src/setupTests.js',
     include: ['src/**/*.{test,spec}.{js,jsx}'],
+    base: '/disease-report/'
   },
 })
